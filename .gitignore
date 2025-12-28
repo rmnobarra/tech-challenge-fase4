@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Ambientes Virtuais
+venv/
+.venv/
+env/
+.env/
+
+# Configurações de Ambiente
+.env
+.env.local
+
+# Artefatos do Projeto (Gerados pelo Treinamento)
+evaluation_plot.png
+metrics.json
+*.log
+
+# Modelos Treinados (São grandes e recriáveis pelo Docker)
+# Se quiser versionar o modelo para a entrega, comente as linhas abaixo
+models/*.keras
+models/*.h5
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.swp
+
+ROTEIRO.md
