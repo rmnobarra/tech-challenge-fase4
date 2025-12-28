@@ -40,6 +40,7 @@ metrics.json
 # Se quiser versionar o modelo para a entrega, comente as linhas abaixo
 models/*.keras
 models/*.h5
+!models/.gitkeep
 
 # IDEs e Editores
 .vscode/
