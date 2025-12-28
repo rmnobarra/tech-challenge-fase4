@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nvda-predictor
+  labels:
+    app: nvda-predictor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nvda-predictor
+  template:
+    metadata:
+      labels:
+        app: nvda-predictor
+    spec:
+      containers:
+      - name: nvda-predictor
+        image: rmnobarra/nvda-predictor:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        
+        # Definição de recursos
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m" # Aumentado para 1 CPU para agilizar o TensorFlow
+            
+        # StartupProbe: Dá até 5 minutos (30 * 10s) para o app iniciar antes de reiniciar
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          failureThreshold: 30
+          periodSeconds: 10
+
+        # Probes de funcionamento normal (só ativam depois que o startupProbe passar)
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nvda-predictor-service
+spec:
+  type: ClusterIP # Ideal para acesso interno ou via port-forward (Kind/Minikube)
+  selector:
+    app: nvda-predictor
+  ports:
+    - protocol: TCP
+      port: 80      # Porta do Serviço
+      targetPort: 8000 # Porta do container
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nvda-predictor-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: nvda-predictor
+  minReplicas: 1
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70

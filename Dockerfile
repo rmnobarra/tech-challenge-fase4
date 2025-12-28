@@ -24,6 +24,12 @@ COPY api/ ./api/
 COPY models/ ./models/
 COPY entrypoint.sh .
 
+# Copia artefatos de métricas se existirem (o * evita erro se não existirem)
+COPY metrics.json* .
+COPY evaluation_plot.png* .
+
+# Dar permissão de execução ao script
+
 # Dar permissão de execução ao script
 RUN chmod +x entrypoint.sh
 

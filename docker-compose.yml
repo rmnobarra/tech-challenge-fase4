@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  api:
+    container_name: nvda-predictor-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rmnobarra/nvda-predictor:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persiste o modelo treinado e os artefatos na máquina host
+      - ./models:/app/models
+      # Opcional: Se quiser que o gráfico e métricas apareçam na raiz local, 
+      # seria necessário mapear arquivos individuais ou mudar a lógica de salvamento para uma pasta.
+      # Por enquanto, focamos na persistência do modelo.
+    environment:
+      - PYTHONUNBUFFERED=1
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    restart: unless-stopped

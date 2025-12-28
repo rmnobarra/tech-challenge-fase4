@@ -1,12 +1,12 @@
 #!/bin/bash
 set -e
 
-# Verifica se o modelo já existe
-if [ ! -f "models/nvda_lstm_model.keras" ]; then
-    echo "Modelo não encontrado. Iniciando treinamento dentro do container..."
+# Verifica se o modelo E as métricas existem
+if [ ! -f "models/nvda_lstm_model.keras" ] || [ ! -f "metrics.json" ]; then
+    echo "Modelo ou Métricas ausentes. Iniciando treinamento dentro do container..."
     python -m src.train_pipeline
 else
-    echo "Modelo encontrado. Pulando treinamento."
+    echo "Modelo e métricas encontrados. Pulando treinamento."
 fi
 
 # Inicia a API
